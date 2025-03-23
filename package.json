@@ -10,7 +10,12 @@
 	},
 	"dependencies": {
 		"@astrojs/db": "0.14.8",
-		"astro": "5.5.3"
+		"@astrojs/react": "4.2.1",
+		"@types/react": "19.0.12",
+		"@types/react-dom": "19.0.4",
+		"astro": "5.5.3",
+		"react": "19.0.0",
+		"react-dom": "19.0.0"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "1.9.4",
