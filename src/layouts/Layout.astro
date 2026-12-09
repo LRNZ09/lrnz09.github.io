@@ -1,3 +1,8 @@
+---
+import { Cursor } from '@react95/core';
+import '@react95/core/GlobalStyle';
+import '@react95/core/themes/win95.css';
+---
 <!doctype html>
 <html lang="en">
 	<head>
@@ -7,7 +12,7 @@
 		<meta name="generator" content={Astro.generator} />
 		<title>Astro Basics</title>
 	</head>
-	<body>
+	<body class={Cursor.Auto}>
 		<slot />
 	</body>
 </html>
