@@ -30,7 +30,7 @@ open dist/index.html
 
 `make` also checks `lorenzo.7`. The build stops if `mandoc` finds a mistake.
 
-When you edit the text, update the date in the first line of `lorenzo.7`.
+When you edit the text, update the date in the first line of `lorenzo.7`. The site stays one man page: put new content in a section of `lorenzo.7`, not in a second page.
 
 The published page is built on Ubuntu with `mandoc` 1.14.6. The macOS version writes different HTML tags, and different class names in the footer. In `style.css`, do not style a tag that differs. Check style changes on the Ubuntu output:
 
