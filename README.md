@@ -35,7 +35,7 @@ When you edit the text, update the date in the first line of `lorenzo.7`.
 The published page is built on Ubuntu with `mandoc` 1.14.6. The macOS version writes different HTML tags, and different class names in the footer. In `style.css`, do not style a tag that differs. Check style changes on the Ubuntu output:
 
 ```sh
-docker run --rm -v "$PWD:/site" -w /site ubuntu:26.04 sh -c 'apt-get update && apt-get install --yes mandoc make && make --always-make'
+docker run --rm -v "$PWD:/site" -w /site ubuntu:26.04 sh -c 'apt-get update && apt-get install --yes mandoc make && make'
 ```
 
 ## Deployment
