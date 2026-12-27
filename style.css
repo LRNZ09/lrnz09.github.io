@@ -1,0 +1,87 @@
+/* One type size on the character grid: columns in ch, rows in --row.
+   A terminal has three attributes, and so has this page:
+   bold = a name, underline = a link, standout = you are here. */
+
+:root {
+  color-scheme: light dark;
+  --ground: #ecf0f5;
+  --ink: #222b3a;
+  --dim: #556176;
+  --bold: #96234a;
+  --link: #1d4f9c;
+  --mark: #ffd42e;
+  --on-mark: #1b2230;
+  --row: 1.6em;
+  --indent: 2ch;
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    --ground: #262f40;
+    --ink: #dce3ed;
+    --dim: #a2aec2;
+    --bold: #f5aebb;
+    --link: #a6cbf7;
+  }
+}
+
+body {
+  max-width: 78ch;
+  margin: 0 auto;
+  padding: var(--row) 1rem;
+  background: var(--ground);
+  color: var(--ink);
+  font: 1rem/1.6 Menlo, "Cascadia Mono", Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace;
+  overflow-wrap: break-word;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Header and footer lines. Older mandoc writes tables, newer mandoc writes spans. */
+.head, .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; column-gap: 2ch; color: var(--dim); overflow-wrap: anywhere; }
+.head :not([class]), .foot :not([class]) { display: contents; }
+.head [class], .foot [class] { padding: 0; }
+.head { margin-bottom: var(--row); }
+.head-ltitle { margin: .2em 0; line-height: 1.2; }
+.head-vol { width: 100%; }
+.head-rtitle { display: none; }
+
+/* Sections: flush-left heading, indented text, one empty row after. */
+.manual-text > .Sh > * { margin: 0 0 var(--row) var(--indent); }
+.Sh > .Sh { margin: 0; scroll-margin-top: var(--row); }
+.Sh > .Sh, .Nm { color: var(--bold); font: inherit; font-weight: 700; }
+.Pp { text-wrap: pretty; }
+
+/* Commands: one click or long press selects the whole command.
+   34ch is the length of the URL: give up indent on a narrow phone before breaking it. */
+.Sh > .Bd-indent { margin-left: clamp(0px, 100% - 34.1ch, var(--indent)); }
+.Li { font: inherit; -webkit-user-select: all; user-select: all; }
+
+.Bl-tag > dd { margin: 0 0 var(--row) var(--indent); }
+.Bl-compact > dd, .Bl-tag > dd:last-child { margin-bottom: 0; }
+
+.Lk, .Mt { color: var(--link); text-underline-offset: .2em; }
+.Lk:hover, .Mt:hover { text-decoration-thickness: .15em; }
+.permalink { color: inherit; text-decoration: none; }
+.permalink:hover { text-decoration: underline; text-underline-offset: .2em; }
+
+/* Standout: this page, the section you jumped to, the focused link, the selection. */
+.head-ltitle, .Sh:target > .permalink, a:focus-visible {
+  background: var(--mark);
+  color: var(--on-mark);
+  box-shadow: 0 0 0 .2em var(--mark);
+}
+a:focus-visible { outline: 2px solid var(--ink); outline-offset: .2em; }
+::selection { background: var(--mark); color: var(--on-mark); }
+
+@media (min-width: 40em) {
+  :root { --indent: 5ch; }
+  body { padding: calc(var(--row) * 2) 1rem; font-size: 1.0625rem; }
+  .head-vol { width: auto; }
+  .head-rtitle { display: revert; }
+  .Bd-indent { padding-left: 6ch; }
+  .Bd-indent + .Bd-indent { margin-top: calc(var(--row) * -1); }
+  .Bl-tag > dd { margin-left: 8ch; }
+  .Bl-compact { display: grid; grid-template-columns: max-content 1fr; column-gap: 2ch; }
+  .Bl-compact > dd { margin-left: 0; }
+}
