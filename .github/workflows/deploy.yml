@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04 # sets the mandoc version, see the notes in the Makefile and README.md
     steps:
       - uses: actions/checkout@v7
       - run: sudo apt-get update && sudo apt-get install --yes mandoc
