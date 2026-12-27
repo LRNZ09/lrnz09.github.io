@@ -1,6 +1,6 @@
 /* One type size on the character grid: columns in ch, rows in --row.
-   A terminal has three attributes, and so has this page:
-   bold = a name, underline = a link, standout = you are here. */
+   This page uses four attributes of a terminal:
+   bold = a name, underline = a link, standout = you are here, reverse = the focused link. */
 
 :root {
   color-scheme: light dark;
@@ -64,16 +64,25 @@ body {
 .Lk, .Mt { color: var(--link); text-underline-offset: .2em; }
 .Lk:hover, .Mt:hover { text-decoration-thickness: .15em; }
 .permalink { color: inherit; text-decoration: none; }
-.permalink:hover { text-decoration: underline; text-underline-offset: .2em; }
+.permalink:hover:not(:focus-visible) { text-decoration: underline; text-underline-offset: .2em; }
 
-/* Standout: this page, the section you jumped to, the focused link, the selection. */
-.head-ltitle, .Sh:target > .permalink, a:focus-visible {
+/* Standout: this page, the section you jumped to, the selection. */
+.head-ltitle, :target > a {
   background: var(--mark);
   color: var(--on-mark);
   box-shadow: 0 0 0 .2em var(--mark);
 }
-a:focus-visible { outline: 2px solid var(--ink); outline-offset: .2em; }
 ::selection { background: var(--mark); color: var(--on-mark); }
+
+/* Reverse: the focused link, also in a selection. It comes last, to win over the standout.
+   Contrast themes drop the colours and show the outline. */
+a:focus-visible, a:focus-visible::selection {
+  background: var(--ink);
+  color: var(--ground);
+  text-decoration: none;
+  outline: 2px solid transparent;
+  outline-offset: 0;
+}
 
 @media (min-width: 40em) {
   :root { --indent: 5ch; }
